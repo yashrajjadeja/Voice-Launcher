@@ -9,45 +9,6 @@ st.set_page_config(
     layout="centered"
 )
 
-# Custom CSS for styling
-st.markdown("""
-<style>
-    .stApp {
-        background-color: #0f172a;
-        color: #f8fafc;
-    }
-    .stTextInput > div > div > input {
-        background-color: #1e293b;
-        color: #f8fafc;
-        border: 1px solid #334155;
-        border-radius: 0.5rem;
-    }
-    .stButton > button {
-        background-color: #3b82f6;
-        color: white;
-        border: none;
-        border-radius: 0.5rem;
-        width: 100%;
-        font-weight: 500;
-    }
-    .stButton > button:hover {
-        background-color: #2563eb;
-    }
-    h1 {
-        background: linear-gradient(to right, #60a5fa, #3b82f6);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        text-align: center;
-    }
-    .mic-btn > button {
-        background-color: #10b981 !important;
-    }
-    .mic-btn > button:hover {
-        background-color: #059669 !important;
-    }
-</style>
-""", unsafe_allow_html=True)
 
 # Basic mapping of common app names to executables
 APP_MAPPING = {
@@ -106,7 +67,7 @@ st.title("🚀 Voice App Launcher")
 st.markdown("Click **🎤 Speak** and say an app name — it will **launch automatically!**")
 
 # Mic button — listens and auto-launches immediately
-st.markdown('<div class="mic-btn">', unsafe_allow_html=True)
+
 if st.button("🎤 Speak & Launch", use_container_width=True):
     with st.spinner("🎙️ Listening... speak an app name!"):
         result = recognize_speech()
@@ -127,7 +88,7 @@ if st.button("🎤 Speak & Launch", use_container_width=True):
             st.session_state.spoken_name = ""
         else:
             st.error(message)
-st.markdown('</div>', unsafe_allow_html=True)
+
 
 st.markdown("---")
 st.markdown("##### Or type manually:")
